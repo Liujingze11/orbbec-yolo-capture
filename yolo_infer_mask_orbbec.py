@@ -449,6 +449,34 @@ def main():
                     cv2.LINE_AA
                 )
 
+                # 距离标签（框中心点深度）
+                cx, cy = (x1 + x2) // 2, (y1 + y2) // 2
+                dist = depth[cy, cx]
+                if dist == 0.0:
+                    # 3x3 邻域中位数兜底
+                    y0, y1d = max(cy-1, 0), min(cy+2, depth.shape[0])
+                    x0, x1d = max(cx-1, 0), min(cx+2, depth.shape[1])
+                    patch = depth[y0:y1d, x0:x1d]
+                    nonzero = patch[patch > 0]
+                    if len(nonzero) > 0:
+                        dist = np.median(nonzero)
+                if dist > 0:
+                    dist_label = f"  {dist:.2f}m"
+                    cv2.putText(
+                        overlay, dist_label,
+                        (x1, y1 + 24),
+                        cv2.FONT_HERSHEY_SIMPLEX, 0.7,
+                        (0, 0, 0), 4,
+                        cv2.LINE_AA
+                    )
+                    cv2.putText(
+                        overlay, dist_label,
+                        (x1, y1 + 24),
+                        cv2.FONT_HERSHEY_SIMPLEX, 0.7,
+                        (0, 255, 0), 2,
+                        cv2.LINE_AA
+                    )
+
             # mask 和图像尺寸一致
             if combined_mask.shape[:2] != overlay.shape[:2]:
                 combined_mask = cv2.resize(combined_mask, (overlay.shape[1], overlay.shape[0]))
