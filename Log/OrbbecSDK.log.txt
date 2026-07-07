@@ -1,0 +1,124 @@
+[07/07 16:00:38.509347][info][12817][LinuxUsbPal.cpp:334] Create PollingDeviceWatcher!
+[07/07 16:00:38.509379][info][12817][DeviceManager.cpp:25] Current found device(s): (0)
+[07/07 16:00:38.509384][info][12817][DeviceManager.cpp:405] Enable net device enumeration: true
+[07/07 16:00:39.512947][info][12817][DeviceManager.cpp:25] Current device(s) list: (0)
+[07/07 16:00:40.767563][error][12817][GvcpCcpController.cpp:77] [Unknown] bad fwVersion: 0.0.0.0, parse digital version failed
+[07/07 16:00:40.768167][error][12817][GvcpCcpController.cpp:99] [Unknown] Failed to read GVCP_CAPABILITY_REGISTER (error status: 32769). Assuming CCP unsupported.
+[07/07 16:00:40.776226][warning][12817][PropertyServer.cpp:87] [Unknown] Not added to property map, property not found in OBPropertyBaseInfoMap, id=4035
+[07/07 16:00:42.377236][info][12817][DeviceBase.cpp:665] key: ProductModel,value:G30056-370
+[07/07 16:00:42.377256][info][12817][DeviceBase.cpp:665] key: SN,value:12345678
+[07/07 16:00:42.377259][info][12817][DeviceBase.cpp:665] key: SubFwVer,value:4.4.73
+[07/07 16:00:42.516536][info][12905][DeviceManager.cpp:332] Device changed! removed: 0, added: 1
+[07/07 16:00:42.516571][info][12905][DeviceManager.cpp:25] Current device(s) list: (1)
+[07/07 16:00:42.516585][info][12905][DeviceManager.cpp:30] 	- Name: Gemini 435Le, PID: 0x0815, SN/ID: CP4W16300040, Connection: Ethernet, MAC:54:14:FD:24:0C:0D, ip:192.168.1.10
+[07/07 16:00:43.313864][info][12817][DeviceManager.cpp:199] Device created successfully! Name: Gemini 435Le, PID: 0x0815, SN/ID: CP4W16300040 FW: 1.3.11
+[07/07 16:00:43.412168][info][12817][Pipeline.cpp:54] [CP4W16300040] Pipeline created with device: {name: Gemini 435Le, sn: CP4W16300040}, @0x637A8FED9860
+[07/07 16:00:43.423229][info][12817][Pipeline.cpp:228] [CP4W16300040] Check and set config done!
+[07/07 16:00:43.423895][info][12817][Pipeline.cpp:266] [CP4W16300040] Try to start streams!
+[07/07 16:00:43.423900][info][12817][VideoSensor.cpp:58] [CP4W16300040] Try to start stream: {type: Color, format: MJPG, width: 1280, height: 800, fps: 10}
+[07/07 16:00:43.423904][info][12817][SensorBase.cpp:210] [CP4W16300040] Stream state changed from STOPPED to STARTING@Color
+[07/07 16:00:43.423908][info][12817][VideoSensor.cpp:127] [CP4W16300040] Start backend stream: {type: Color, format: MJPG, width: 1280, height: 800, fps: 10}
+[07/07 16:00:44.722580][info][12817][VideoSensor.cpp:58] [CP4W16300040] Try to start stream: {type: Depth, format: Y16, width: 1280, height: 800, fps: 10}
+[07/07 16:00:44.722619][info][12817][SensorBase.cpp:210] [CP4W16300040] Stream state changed from STOPPED to STARTING@Depth
+[07/07 16:00:44.722634][info][12817][VideoSensor.cpp:127] [CP4W16300040] Start backend stream: {type: Depth, format: Y16, width: 1280, height: 800, fps: 10}
+[07/07 16:00:44.867758][info][12911][SensorBase.cpp:210] [CP4W16300040] Stream state changed from STARTING to STREAMING@Color
+[07/07 16:00:45.990533][info][12817][Pipeline.cpp:293] [CP4W16300040] Start streams done!
+[07/07 16:00:45.990561][info][12817][Pipeline.cpp:250] [CP4W16300040] Pipeline start done!
+[07/07 16:00:46.051153][info][12933][SensorBase.cpp:210] [CP4W16300040] Stream state changed from STARTING to STREAMING@Depth
+[07/07 16:00:47.159300][warning][12954][Pipeline.cpp:324] [CP4W16300040] Output frameset queue is full, drop oldest frameset!
+[07/07 16:00:49.939004][info][12911][VideoSensor.cpp:153] [CP4W16300040] Color backend frame callback, frameRate=10.254388fps
+[07/07 16:00:49.939164][info][12934][SensorBase.cpp:379] [CP4W16300040] Color Streaming... frameRate=10.254388fps
+[07/07 16:00:50.271442][warning][12958][Pipeline.cpp:324] [CP4W16300040] Output frameset queue is full, drop oldest frameset! [**16 logs in 3112ms, last: 16:00:48.753807**]
+[07/07 16:00:51.053118][info][12933][VideoSensor.cpp:153] [CP4W16300040] Depth backend frame callback, frameRate=10.197961fps
+[07/07 16:00:51.163199][info][12954][SensorBase.cpp:379] [CP4W16300040] Depth Streaming... frameRate=10.204082fps
+[07/07 16:00:55.039735][info][12911][VideoSensor.cpp:153] [CP4W16300040] Color backend frame callback, frameRate=9.998040fps
+[07/07 16:00:55.039869][info][12934][SensorBase.cpp:379] [CP4W16300040] Color Streaming... frameRate=10.000000fps
+[07/07 16:00:56.066866][info][12933][VideoSensor.cpp:153] [CP4W16300040] Depth backend frame callback, frameRate=9.972078fps
+[07/07 16:00:56.167644][info][12954][SensorBase.cpp:379] [CP4W16300040] Depth Streaming... frameRate=9.992006fps
+[07/07 16:01:00.058689][info][12911][VideoSensor.cpp:153] [CP4W16300040] Color backend frame callback, frameRate=9.962144fps
+[07/07 16:01:00.058841][info][12934][SensorBase.cpp:379] [CP4W16300040] Color Streaming... frameRate=9.962144fps
+[07/07 16:01:01.079790][info][12933][VideoSensor.cpp:153] [CP4W16300040] Depth backend frame callback, frameRate=9.974068fps
+[07/07 16:01:01.172511][info][12954][SensorBase.cpp:379] [CP4W16300040] Depth Streaming... frameRate=9.990009fps
+[07/07 16:01:05.059311][info][12911][VideoSensor.cpp:153] [CP4W16300040] Color backend frame callback, frameRate=9.998000fps
+[07/07 16:01:05.059438][info][12934][SensorBase.cpp:379] [CP4W16300040] Color Streaming... frameRate=9.998000fps
+[07/07 16:01:06.084750][info][12933][VideoSensor.cpp:153] [CP4W16300040] Depth backend frame callback, frameRate=9.990009fps
+[07/07 16:01:06.177444][info][12954][SensorBase.cpp:379] [CP4W16300040] Depth Streaming... frameRate=9.990009fps
+[07/07 16:01:10.070346][info][12911][VideoSensor.cpp:153] [CP4W16300040] Color backend frame callback, frameRate=9.978048fps
+[07/07 16:01:10.070413][info][12934][SensorBase.cpp:379] [CP4W16300040] Color Streaming... frameRate=9.978048fps
+[07/07 16:01:11.172825][info][12933][VideoSensor.cpp:153] [CP4W16300040] Depth backend frame callback, frameRate=10.023585fps
+[07/07 16:01:11.295406][info][12954][SensorBase.cpp:379] [CP4W16300040] Depth Streaming... frameRate=9.964830fps
+[07/07 16:01:15.163257][info][12911][VideoSensor.cpp:153] [CP4W16300040] Color backend frame callback, frameRate=10.013744fps
+[07/07 16:01:15.163492][info][12934][SensorBase.cpp:379] [CP4W16300040] Color Streaming... frameRate=10.013744fps
+[07/07 16:01:16.185309][info][12933][VideoSensor.cpp:153] [CP4W16300040] Depth backend frame callback, frameRate=9.974068fps
+[07/07 16:01:16.378407][info][12954][SensorBase.cpp:379] [CP4W16300040] Depth Streaming... frameRate=10.033444fps
+[07/07 16:01:17.625011][warning][12817][Pipeline.cpp:335] [CP4W16300040] Wait for frame timeout, you can try to increase the wait time! current timeout=1000
+[07/07 16:01:18.541529][warning][12883][ObException.cpp:26] A recoverable_exception has occurred!
+ - where: VendorTCPClient.cpp(231)
+ - msg: VendorTCPClient: local ip bind failed! addr=192.168.1.100, err_code=99
+ - type: INVALID_VALUE
+ - status: 100
+[07/07 16:01:18.550934][warning][12883][NetDeviceEnumerator.cpp:96] Execute failure! A libobsensor_exception has occurred!
+ - where: NetDeviceEnumerator.cpp(96):getDevicePid
+ - msg: VendorTCPClient: local ip bind failed! addr=192.168.1.100, err_code=99
+ - type: N11libobsensor21recoverable_exceptionE
+ - status: 100
+[07/07 16:01:18.551006][warning][12883][NetDeviceEnumerator.cpp:96] Get device pid failed with VendorPropertyAccessor! address:192.168.1.10, port:8090
+[07/07 16:01:18.551033][warning][12883][NetDeviceEnumerator.cpp:277] 1 net device removed:
+[07/07 16:01:18.551043][warning][12883][NetDeviceEnumerator.cpp:279]   - Name: Gemini 435Le, PID: 0x0815, SN/ID: CP4W16300040, MAC:54:14:FD:24:0C:0D, IP:192.168.1.10
+[07/07 16:01:18.551221][info][13103][DeviceManager.cpp:332] Device changed! removed: 1, added: 0
+[07/07 16:01:18.551300][info][13103][DeviceManager.cpp:25] Removed device(s) list: (1)
+[07/07 16:01:18.551310][info][13103][DeviceManager.cpp:30] 	- Name: Gemini 435Le, PID: 0x0815, SN/ID: CP4W16300040, Connection: Ethernet, MAC:54:14:FD:24:0C:0D, ip:192.168.1.10
+[07/07 16:01:18.551318][info][13103][DeviceManager.cpp:25] Current device(s) list: (1)
+[07/07 16:01:18.551323][info][13103][DeviceManager.cpp:30] 	- Name: Gemini 435Le, PID: 0x0815, SN/ID: Unknown, Connection: Ethernet, MAC:192.168.1.10:8090, ip:192.168.1.10
+[07/07 16:01:19.576595][info][12909][SensorBase.cpp:326] [CP4W16300040] Stream interrupted for Depth sensor, retrying...
+[07/07 16:01:19.666506][info][12907][SensorBase.cpp:326] [CP4W16300040] Stream interrupted for Color sensor, retrying...
+[07/07 16:01:21.576862][warning][12909][ObException.cpp:32] A unrecoverable_exception has occurred!
+ - where: ObRTSPClient.cpp(99)
+ - msg: Wait command respones failed! Timeout! state=TEARDOWN
+ - type: CAMERA_DISCONNECTED
+ - status: 112
+[07/07 16:01:21.576980][warning][12909][RTSPStreamPort.cpp:90] Execute failure! A libobsensor_exception has occurred!
+ - where: RTSPStreamPort.cpp(90):stopStream
+ - msg: Wait command respones failed! Timeout! state=TEARDOWN
+ - type: N11libobsensor23unrecoverable_exceptionE
+ - status: 112
+[07/07 16:01:21.587719][warning][12909][VideoSensor.cpp:244] [CP4W16300040] Failed to stop video stream port: Wait command respones failed! Timeout! state=TEARDOWN
+[07/07 16:01:21.625773][warning][13104][Pipeline.cpp:335] [CP4W16300040] Wait for frame timeout, you can try to increase the wait time! current timeout=1000 [**3 logs in 4000ms, last: 16:01:20.625765**]
+[07/07 16:01:21.666790][warning][12907][ObException.cpp:32] A unrecoverable_exception has occurred!
+ - where: ObRTSPClient.cpp(99)
+ - msg: Wait command respones failed! Timeout! state=TEARDOWN
+ - type: CAMERA_DISCONNECTED
+ - status: 112
+[07/07 16:01:21.666944][warning][12907][RTSPStreamPort.cpp:90] Execute failure! A libobsensor_exception has occurred!
+ - where: RTSPStreamPort.cpp(90):stopStream
+ - msg: Wait command respones failed! Timeout! state=TEARDOWN
+ - type: N11libobsensor23unrecoverable_exceptionE
+ - status: 112
+[07/07 16:01:21.675784][warning][12907][VideoSensor.cpp:244] [CP4W16300040] Failed to stop video stream port: Wait command respones failed! Timeout! state=TEARDOWN
+[07/07 16:01:25.713234][warning][12909][ObException.cpp:32] A unrecoverable_exception has occurred!
+ - where: VendorTCPClient.cpp(321)
+ - msg: VendorTCPClient read data failed! socket=15, err_code=11
+ - type: IO
+ - status: 115
+[07/07 16:01:25.713471][warning][12909][ObException.cpp:32] A unrecoverable_exception has occurred!
+ - where: Protocol.cpp(64)
+ - msg: Request failed, statusCode: 2, msg: Send control transfer failed!, propertyId: 38
+ - type: IO
+ - status: 1000
+[07/07 16:01:25.713620][warning][12909][VideoSensor.cpp:251] [CP4W16300040] Failed to send stop stream vendor command: Request failed, statusCode: 2, msg: Send control transfer failed!, propertyId: 38
+[07/07 16:01:25.713781][info][12909][VideoSensor.cpp:58] [CP4W16300040] Try to start stream: {type: Depth, format: Y16, width: 1280, height: 800, fps: 10}
+[07/07 16:01:25.713818][info][12909][VideoSensor.cpp:127] [CP4W16300040] Start backend stream: {type: Depth, format: Y16, width: 1280, height: 800, fps: 10}
+[07/07 16:01:27.626125][warning][13146][Pipeline.cpp:335] [CP4W16300040] Wait for frame timeout, you can try to increase the wait time! current timeout=1000 [**6 logs in 6000ms, last: 16:01:26.626767**]
+[07/07 16:01:29.873181][warning][12907][ObException.cpp:32] A unrecoverable_exception has occurred!
+ - where: VendorTCPClient.cpp(321)
+ - msg: VendorTCPClient read data failed! socket=15, err_code=11
+ - type: IO
+ - status: 115
+[07/07 16:01:29.873366][warning][12907][ObException.cpp:32] A unrecoverable_exception has occurred!
+ - where: Protocol.cpp(64)
+ - msg: Request failed, statusCode: 2, msg: Send control transfer failed!, propertyId: 77
+ - type: IO
+ - status: 1000
+[07/07 16:01:29.873467][warning][12907][VideoSensor.cpp:251] [CP4W16300040] Failed to send stop stream vendor command: Request failed, statusCode: 2, msg: Send control transfer failed!, propertyId: 77
+[07/07 16:01:29.873666][info][12907][VideoSensor.cpp:58] [CP4W16300040] Try to start stream: {type: Color, format: MJPG, width: 1280, height: 800, fps: 10}
+[07/07 16:01:29.873694][info][12907][VideoSensor.cpp:127] [CP4W16300040] Start backend stream: {type: Color, format: MJPG, width: 1280, height: 800, fps: 10}
