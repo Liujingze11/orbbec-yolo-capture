@@ -354,6 +354,13 @@ def main():
         if not color_frame or not depth_frame:
             continue
 
+        # ⭐ 提前提取 depth（供 YOLO 标签使用）
+        depth_raw = np.frombuffer(depth_frame.get_data(), dtype=np.uint16)
+        depth_raw = depth_raw.reshape(
+            (depth_frame.get_height(), depth_frame.get_width())
+        )
+        depth = depth_raw.astype(np.float32) * depth_frame.get_depth_scale()
+
         # =========================
         # RGB
         # =========================
@@ -485,16 +492,6 @@ def main():
         cv2.imshow("tracking", overlay)
 
         # =========================
-        # Depth（关键：不resize）
-        # =========================
-        depth = np.frombuffer(depth_frame.get_data(), dtype=np.uint16)
-        depth = depth.reshape(
-            (depth_frame.get_height(), depth_frame.get_width())
-        )
-
-        depth = depth.astype(np.float32) * depth_frame.get_depth_scale()
-
-        # =========================
         # 可视化（仅显示）
         # =========================
         # depth_vis = cv2.normalize(depth, None, 0, 255, cv2.NORM_MINMAX)
@@ -541,7 +538,6 @@ def main():
 
             rgb = color_image.copy()
             overlay_out = overlay.copy()
-            depth_raw = depth.copy()
             depth_scale = depth_frame.get_depth_scale()
 
             ts = save_rgbd(rgb, depth_raw, intrinsics, depth_scale)
