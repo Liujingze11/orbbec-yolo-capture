@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+
+# Runtime output
+dataset/
+Log/
+
+# Internal tools
+.superpowers/
+
+# IDE
+.vscode/
+.idea/
