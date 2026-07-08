@@ -430,7 +430,7 @@ def main():
                 )
 
                 cls_name = class_names.get(cls_id, f"cls_{cls_id}") if isinstance(class_names, dict) else class_names[cls_id] if cls_id < len(class_names) else f"cls_{cls_id}"
-                label = f"{cls_name} ID:{track_id} {score:.2f}"
+                label = f"{cls_name} {score:.2f}"
 
                 # 黑色描边（加粗轮廓，清晰可见）
                 cv2.putText(
