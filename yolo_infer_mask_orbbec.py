@@ -461,7 +461,7 @@ def main():
                     if len(nonzero) > 0:
                         dist = np.median(nonzero)
                 if dist > 0:
-                    dist_label = f"  {dist:.2f}m"
+                    dist_label = f"  {dist / 1000:.2f}m"
                     cv2.putText(
                         overlay, dist_label,
                         (x1, y1 + 24),
