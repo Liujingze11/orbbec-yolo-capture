@@ -436,16 +436,16 @@ def main():
                 cv2.putText(
                     overlay, label,
                     (x1, y1 - 10),
-                    cv2.FONT_HERSHEY_SIMPLEX, 1.2,
-                    (0, 0, 0), 5,
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.7,
+                    (0, 0, 0), 3,
                     cv2.LINE_AA
                 )
                 # 彩色文字叠在上面
                 cv2.putText(
                     overlay, label,
                     (x1, y1 - 10),
-                    cv2.FONT_HERSHEY_SIMPLEX, 1.2,
-                    color, 3,
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.7,
+                    color, 2,
                     cv2.LINE_AA
                 )
 
