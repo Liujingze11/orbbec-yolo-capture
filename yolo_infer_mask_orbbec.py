@@ -325,23 +325,6 @@ def main():
 
     pipeline.start(config)
 
-    # ---- 获取相机帧率（fps 模式用） ----
-    camera_fps = 30  # 默认值
-    try:
-        enabled_profiles = config.get_enabled_stream_profile_list()
-        for i in range(len(enabled_profiles)):
-            profile = enabled_profiles[i]
-            if hasattr(profile, 'as_video_stream_profile'):
-                vsp = profile.as_video_stream_profile()
-                if vsp is not None and vsp.get_type() == OBSensorType.COLOR_SENSOR:
-                    fps = vsp.get_fps()
-                    if fps and fps > 0:
-                        camera_fps = fps
-                    break
-        print(f"[INFO] Camera FPS: {camera_fps}")
-    except Exception as e:
-        print(f"[WARN] Could not read camera FPS, using default {camera_fps}: {e}")
-
     # =========================
     # ⭐ 内参只获取一次（关键）
     # =========================
@@ -363,7 +346,6 @@ def main():
     target_fps = max(1, min(30, args.target_fps))
 
     last_save_time = time.time()
-    last_capture_frame_idx = -1   # fps 模式用，-1 保证首帧立即保存
 
     print("\n===== RGB-D Recorder =====")
     print(f"Mode: {mode.upper()} (press M to cycle)")
@@ -514,17 +496,6 @@ def main():
 
             overlay = cv2.addWeighted(overlay, 0.6, combined_mask, 0.4, 0)
 
-        # ---- 获取当前帧索引（fps 模式用，需在状态栏之前） ----
-        try:
-            frame_idx = color_frame.get_index()
-        except Exception:
-            frame_idx = None
-        if frame_idx is None:
-            if not hasattr(main, '_fallback_frame_cnt'):
-                main._fallback_frame_cnt = 0
-            main._fallback_frame_cnt += 1
-            frame_idx = main._fallback_frame_cnt
-
         # =========================
         # 状态栏 / 进度指示
         # =========================
@@ -542,16 +513,14 @@ def main():
             status = f"TIME  {save_interval}s  |  Next: {remaining:.1f}s"
 
         elif mode == "fps":
-            interval_frames = max(1, camera_fps // target_fps)
-            # 当前帧在间隔中的位置
-            current_idx = frame_idx
-
-            frame_in_cycle = (current_idx - last_capture_frame_idx) % interval_frames if last_capture_frame_idx >= 0 else interval_frames
-            fill = int((frame_in_cycle / interval_frames) * bar_w)
+            interval = 1.0 / target_fps
+            elapsed = now - last_save_time
+            remaining = max(0, interval - elapsed)
+            fill = int((elapsed / interval) * bar_w) if interval > 0 else bar_w
             cv2.rectangle(overlay, (bar_x, bar_y), (bar_x + bar_w, bar_y + bar_h), (60, 60, 60), -1)
             cv2.rectangle(overlay, (bar_x, bar_y), (bar_x + fill, bar_y + bar_h), (200, 100, 0), -1)
             cv2.rectangle(overlay, (bar_x, bar_y), (bar_x + bar_w, bar_y + bar_h), (200, 200, 200), 1)
-            status = f"FPS  {target_fps}hz  |  Next: frame {frame_in_cycle}/{interval_frames}"
+            status = f"FPS  {target_fps}hz  |  Next: {remaining:.2f}s"
 
         else:  # manual
             cv2.rectangle(overlay, (bar_x, bar_y), (bar_x + bar_w, bar_y + bar_h), (60, 60, 60), -1)
@@ -605,7 +574,6 @@ def main():
                 mode = "time"
             print(f"[MODE] {mode.upper()}")
             last_save_time = now
-            last_capture_frame_idx = -1  # 重置，保证切模式后首帧保存
 
         # =========================
         # 上/下箭头 — 调节当前模式参数
@@ -633,15 +601,12 @@ def main():
         if mode == "time":
             should_save = (now - last_save_time >= save_interval)
         elif mode == "fps":
-            interval_frames = max(1, camera_fps // target_fps)
-            current_idx = frame_idx
-            should_save = (current_idx - last_capture_frame_idx >= interval_frames)
+            interval = 1.0 / target_fps
+            should_save = (now - last_save_time >= interval)
         # manual 模式：should_save 保持 False，仅靠 S 键
 
         if should_save or key == ord('s'):
             last_save_time = now
-            if mode == "fps":
-                last_capture_frame_idx = frame_idx
 
             rgb = color_image.copy()
             overlay_out = overlay.copy()
