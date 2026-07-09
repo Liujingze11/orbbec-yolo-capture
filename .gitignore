@@ -1,13 +1,26 @@
 # Model
 best.pt
+*.pt
 
 # Python
 __pycache__/
 *.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+*.egg
+
+# Virtual environments
+venv/
+.venv/
+env/
+.env
 
 # Runtime output
 dataset/
 Log/
+*.log
 
 # Internal tools
 .superpowers/
@@ -15,3 +28,13 @@ Log/
 # IDE
 .vscode/
 .idea/
+.cursor/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Vim
+*.swp
+*.swo
+*~
