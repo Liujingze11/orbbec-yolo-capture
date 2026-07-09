@@ -325,6 +325,22 @@ def main():
 
     pipeline.start(config)
 
+    # ---- 读取相机帧率上限 ----
+    camera_fps = 30
+    try:
+        enabled_profiles = config.get_enabled_stream_profile_list()
+        for i in range(len(enabled_profiles)):
+            profile = enabled_profiles[i]
+            if hasattr(profile, 'as_video_stream_profile'):
+                vsp = profile.as_video_stream_profile()
+                if vsp is not None and vsp.get_type() == OBSensorType.COLOR_SENSOR:
+                    fps = vsp.get_fps()
+                    if fps and fps > 0:
+                        camera_fps = fps
+                    break
+    except Exception:
+        pass
+
     # =========================
     # ⭐ 内参只获取一次（关键）
     # =========================
@@ -344,6 +360,11 @@ def main():
     mode = args.mode
     save_interval = max(1, min(60, args.interval))
     target_fps = max(1, min(30, args.target_fps))
+
+    # fps 模式校验：目标频率不应超过相机帧率
+    if mode == "fps" and target_fps > camera_fps:
+        print(f"[WARN] Target FPS ({target_fps}) exceeds camera FPS ({camera_fps}).")
+        print(f"       Actual capture rate capped by camera stream rate.")
 
     last_save_time = time.time()
 
