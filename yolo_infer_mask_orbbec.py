@@ -533,16 +533,7 @@ def main():
         elif mode == "fps":
             interval_frames = max(1, camera_fps // target_fps)
             # 当前帧在间隔中的位置
-            try:
-                current_idx = color_frame.get_index()
-            except Exception:
-                current_idx = None
-            if current_idx is None:
-                # 兜底：软件帧计数器
-                if not hasattr(main, '_fallback_frame_cnt'):
-                    main._fallback_frame_cnt = 0
-                main._fallback_frame_cnt += 1
-                current_idx = main._fallback_frame_cnt
+            current_idx = frame_idx
 
             frame_in_cycle = (current_idx - last_capture_frame_idx) % interval_frames if last_capture_frame_idx >= 0 else interval_frames
             fill = int((frame_in_cycle / interval_frames) * bar_w)
@@ -584,6 +575,17 @@ def main():
         # cv2.imshow("viewer", blended)
 
         key = cv2.waitKey(1) & 0xFF
+
+        # ---- 获取当前帧索引（fps 模式用） ----
+        try:
+            frame_idx = color_frame.get_index()
+        except Exception:
+            frame_idx = None
+        if frame_idx is None:
+            if not hasattr(main, '_fallback_frame_cnt'):
+                main._fallback_frame_cnt = 0
+            main._fallback_frame_cnt += 1
+            frame_idx = main._fallback_frame_cnt
 
         # =========================
         # Q / ESC 退出
@@ -632,28 +634,14 @@ def main():
             should_save = (now - last_save_time >= save_interval)
         elif mode == "fps":
             interval_frames = max(1, camera_fps // target_fps)
-            try:
-                current_idx = color_frame.get_index()
-            except Exception:
-                current_idx = None
-            if current_idx is None:
-                # 兜底：软件帧计数器
-                if not hasattr(main, '_fallback_frame_cnt'):
-                    main._fallback_frame_cnt = 0
-                main._fallback_frame_cnt += 1
-                current_idx = main._fallback_frame_cnt
+            current_idx = frame_idx
             should_save = (current_idx - last_capture_frame_idx >= interval_frames)
         # manual 模式：should_save 保持 False，仅靠 S 键
 
         if should_save or key == ord('s'):
             last_save_time = now
             if mode == "fps":
-                # S 键可能在 should_save=False 时触发，重新计算 interval_frames
-                _interval = max(1, camera_fps // target_fps)
-                try:
-                    last_capture_frame_idx = color_frame.get_index()
-                except Exception:
-                    last_capture_frame_idx += _interval  # 兜底：按间隔推进
+                last_capture_frame_idx = frame_idx
 
             rgb = color_image.copy()
             overlay_out = overlay.copy()
