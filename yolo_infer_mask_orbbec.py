@@ -361,10 +361,10 @@ def main():
     save_interval = max(1, min(60, args.interval))
     target_fps = max(1, min(30, args.target_fps))
 
-    # fps 模式校验：目标频率不应超过相机帧率
+    # fps 模式：自动 clamp 到相机最大帧率
     if mode == "fps" and target_fps > camera_fps:
-        print(f"[WARN] Target FPS ({target_fps}) exceeds camera FPS ({camera_fps}).")
-        print(f"       Actual capture rate capped by camera stream rate.")
+        print(f"[INFO] Target FPS ({target_fps}) capped to camera max: {camera_fps}hz")
+        target_fps = camera_fps
 
     last_save_time = time.time()
 
@@ -542,7 +542,7 @@ def main():
             cv2.rectangle(overlay, (bar_x, bar_y), (bar_x + bar_w, bar_y + bar_h), (60, 60, 60), -1)
             cv2.rectangle(overlay, (bar_x, bar_y), (bar_x + fill, bar_y + bar_h), (200, 100, 0), -1)
             cv2.rectangle(overlay, (bar_x, bar_y), (bar_x + bar_w, bar_y + bar_h), (200, 200, 200), 1)
-            max_s = "(max)" if target_fps >= 30 else ""
+            max_s = "(max)" if target_fps >= camera_fps else ""
             status = f"FPS  {target_fps}hz{max_s}  |  Next: {remaining:.2f}s"
 
         else:  # manual
@@ -614,8 +614,8 @@ def main():
                 max_tag = " (max)" if save_interval >= 60 else ""
                 print(f"[INTERVAL] {save_interval}s{max_tag}")
             elif mode == "fps":
-                target_fps = min(30, target_fps + 1)
-                max_tag = " (max)" if target_fps >= 30 else ""
+                target_fps = min(camera_fps, target_fps + 1)
+                max_tag = " (max)" if target_fps >= camera_fps else ""
                 print(f"[FPS] {target_fps}hz{max_tag}")
         elif key == 84 or key == 45:   # 84 = Down arrow, 45 = '-'
             if mode == "time":
