@@ -35,16 +35,16 @@ pip install pyorbbecsdk ultralytics opencv-python numpy
 
 ```bash
 # Default: time mode, 2s interval
-python yolo_infer_mask_orbbec.py
+python run.py
 
 # Time mode with custom interval (every 3 seconds)
-python yolo_infer_mask_orbbec.py -m time -i 3
+python run.py -m time -i 3
 
 # FPS mode (capture at 5 Hz)
-python yolo_infer_mask_orbbec.py -m fps -f 5
+python run.py -m fps -f 5
 
 # Manual shutter mode
-python yolo_infer_mask_orbbec.py -m manual
+python run.py -m manual
 ```
 
 ### CLI Arguments

@@ -35,16 +35,16 @@ pip install pyorbbecsdk ultralytics opencv-python numpy
 
 ```bash
 # 默认：time 模式，每 2 秒采集一次
-python yolo_infer_mask_orbbec.py
+python run.py
 
 # time 模式，每 3 秒采集一次
-python yolo_infer_mask_orbbec.py -m time -i 3
+python run.py -m time -i 3
 
 # fps 模式，每秒采集 5 帧
-python yolo_infer_mask_orbbec.py -m fps -f 5
+python run.py -m fps -f 5
 
 # manual 模式，手动按 S 键采集
-python yolo_infer_mask_orbbec.py -m manual
+python run.py -m manual
 ```
 
 ### 命令行参数
