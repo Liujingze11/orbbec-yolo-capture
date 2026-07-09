@@ -11,7 +11,7 @@ from orbbec_infer import camera, inference, display, save, utils
 
 def main():
     # ---- 相机启动 ----
-    pipeline, intrinsics, camera_fps = camera.setup_camera()
+    pipeline, _, camera_fps = camera.setup_camera()
     if pipeline is None:
         return
 
