@@ -377,6 +377,9 @@ def main():
     print("==========================\n")
 
     while True:
+        # 检测窗口关闭（点 X）
+        if cv2.getWindowProperty('tracking', cv2.WND_PROP_VISIBLE) < 1:
+            break
 
         frames = pipeline.wait_for_frames(1000)
         if frames is None:
@@ -527,21 +530,23 @@ def main():
         if mode == "time":
             elapsed = now - last_save_time
             remaining = max(0, save_interval - elapsed)
-            fill = int((elapsed / save_interval) * bar_w) if save_interval > 0 else bar_w
+            fill = min(bar_w, int((elapsed / save_interval) * bar_w)) if save_interval > 0 else bar_w
             cv2.rectangle(overlay, (bar_x, bar_y), (bar_x + bar_w, bar_y + bar_h), (60, 60, 60), -1)
             cv2.rectangle(overlay, (bar_x, bar_y), (bar_x + fill, bar_y + bar_h), (0, 200, 0), -1)
             cv2.rectangle(overlay, (bar_x, bar_y), (bar_x + bar_w, bar_y + bar_h), (200, 200, 200), 1)
-            status = f"TIME  {save_interval}s  |  Next: {remaining:.1f}s"
+            max_s = "(max)" if save_interval >= 60 else ""
+            status = f"TIME  {save_interval}s{max_s}  |  Next: {remaining:.1f}s"
 
         elif mode == "fps":
             interval = 1.0 / target_fps
             elapsed = now - last_save_time
             remaining = max(0, interval - elapsed)
-            fill = int((elapsed / interval) * bar_w) if interval > 0 else bar_w
+            fill = min(bar_w, int((elapsed / interval) * bar_w)) if interval > 0 else bar_w
             cv2.rectangle(overlay, (bar_x, bar_y), (bar_x + bar_w, bar_y + bar_h), (60, 60, 60), -1)
             cv2.rectangle(overlay, (bar_x, bar_y), (bar_x + fill, bar_y + bar_h), (200, 100, 0), -1)
             cv2.rectangle(overlay, (bar_x, bar_y), (bar_x + bar_w, bar_y + bar_h), (200, 200, 200), 1)
-            status = f"FPS  {target_fps}hz  |  Next: {remaining:.2f}s"
+            max_s = "(max)" if target_fps >= 30 else ""
+            status = f"FPS  {target_fps}hz{max_s}  |  Next: {remaining:.2f}s"
 
         else:  # manual
             cv2.rectangle(overlay, (bar_x, bar_y), (bar_x + bar_w, bar_y + bar_h), (60, 60, 60), -1)
@@ -602,10 +607,12 @@ def main():
         elif key == 82 or key == 43:   # 82 = Up arrow, 43 = '+'
             if mode == "time":
                 save_interval = min(60, save_interval + 1)
-                print(f"[INTERVAL] {save_interval}s")
+                max_tag = " (max)" if save_interval >= 60 else ""
+                print(f"[INTERVAL] {save_interval}s{max_tag}")
             elif mode == "fps":
                 target_fps = min(30, target_fps + 1)
-                print(f"[FPS] {target_fps}hz")
+                max_tag = " (max)" if target_fps >= 30 else ""
+                print(f"[FPS] {target_fps}hz{max_tag}")
         elif key == 84 or key == 45:   # 84 = Down arrow, 45 = '-'
             if mode == "time":
                 save_interval = max(1, save_interval - 1)
