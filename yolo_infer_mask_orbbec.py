@@ -377,9 +377,6 @@ def main():
     print("==========================\n")
 
     while True:
-        # 检测窗口关闭（点 X）
-        if cv2.getWindowProperty('tracking', cv2.WND_PROP_VISIBLE) < 1:
-            break
 
         frames = pipeline.wait_for_frames(1000)
         if frames is None:
@@ -581,6 +578,13 @@ def main():
         # cv2.imshow("viewer", blended)
 
         key = cv2.waitKey(1) & 0xFF
+
+        # 检测窗口关闭（点 X）
+        try:
+            if cv2.getWindowProperty('tracking', cv2.WND_PROP_VISIBLE) < 1:
+                break
+        except cv2.error:
+            pass
 
         # =========================
         # Q / ESC 退出
