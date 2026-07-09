@@ -584,7 +584,7 @@ def main():
             if cv2.getWindowProperty('tracking', cv2.WND_PROP_VISIBLE) < 1:
                 break
         except cv2.error:
-            pass
+            break  # 窗口已销毁
 
         # =========================
         # Q / ESC 退出
