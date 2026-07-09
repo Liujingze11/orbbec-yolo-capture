@@ -4,7 +4,6 @@ RGB-D 数据持久化：保存 RGB 图、深度图、标注叠加图。
 import os
 import time
 import cv2
-import numpy as np
 
 
 def save_rgbd(rgb, depth, save_dir="dataset"):

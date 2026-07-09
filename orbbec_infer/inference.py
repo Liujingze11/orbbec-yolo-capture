@@ -69,7 +69,7 @@ def process_frame(model, color_image, depth, id_colors):
             if x1 < edge_thresh or x2 > img_w - edge_thresh:
                 continue
 
-            color = id_colors[track_id]
+            color = id_colors[int(track_id / 1000)]
 
             # ---- mask 渲染 ----
             mask = cv2.resize(
@@ -77,9 +77,9 @@ def process_frame(model, color_image, depth, id_colors):
             )
             binary_mask = (mask > 0.5).astype(np.uint8)
             colored_mask = np.zeros((img_h, img_w, 3), dtype=np.uint8)
-            colored_mask[:, :, 0] = binary_mask * color[2]  # BGR
+            colored_mask[:, :, 0] = binary_mask * color[0]
             colored_mask[:, :, 1] = binary_mask * color[1]
-            colored_mask[:, :, 2] = binary_mask * color[0]
+            colored_mask[:, :, 2] = binary_mask * color[2]
             combined_mask = cv2.max(combined_mask, colored_mask)
 
             # ---- 边界框 ----
