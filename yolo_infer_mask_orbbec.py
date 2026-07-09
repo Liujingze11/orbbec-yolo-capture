@@ -514,6 +514,17 @@ def main():
 
             overlay = cv2.addWeighted(overlay, 0.6, combined_mask, 0.4, 0)
 
+        # ---- 获取当前帧索引（fps 模式用，需在状态栏之前） ----
+        try:
+            frame_idx = color_frame.get_index()
+        except Exception:
+            frame_idx = None
+        if frame_idx is None:
+            if not hasattr(main, '_fallback_frame_cnt'):
+                main._fallback_frame_cnt = 0
+            main._fallback_frame_cnt += 1
+            frame_idx = main._fallback_frame_cnt
+
         # =========================
         # 状态栏 / 进度指示
         # =========================
@@ -575,17 +586,6 @@ def main():
         # cv2.imshow("viewer", blended)
 
         key = cv2.waitKey(1) & 0xFF
-
-        # ---- 获取当前帧索引（fps 模式用） ----
-        try:
-            frame_idx = color_frame.get_index()
-        except Exception:
-            frame_idx = None
-        if frame_idx is None:
-            if not hasattr(main, '_fallback_frame_cnt'):
-                main._fallback_frame_cnt = 0
-            main._fallback_frame_cnt += 1
-            frame_idx = main._fallback_frame_cnt
 
         # =========================
         # Q / ESC 退出
