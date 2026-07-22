@@ -69,7 +69,7 @@ def process_frame(model, color_image, depth, id_colors):
             if x1 < edge_thresh or x2 > img_w - edge_thresh:
                 continue
 
-            color = id_colors[int(track_id / 1000)]
+            color = id_colors[track_id]
 
             # ---- mask 渲染 ----
             mask = cv2.resize(

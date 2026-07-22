@@ -13,38 +13,10 @@
 #  See the License for the specific language governing permissions and
 #  limitations under the License.
 # ******************************************************************************
-from typing import Union, Any, Optional
-
 import cv2
 import numpy as np
 
-from pyorbbecsdk import FormatConvertFilter, VideoFrame, Device
-from pyorbbecsdk import OBFormat, OBConvertFormat, OBSensorType
-
-def is_astra_mini_device(vid: int, pid: int) -> bool:
-    if (vid == 0x2bc5) and (pid == 0x069d or pid == 0x069d or pid ==0x065b or pid == 0x065e):
-        return True
-    return False
-
-def is_lidar_device(device: Device) -> bool:
-    sensor_list = device.get_sensor_list()
-    count = sensor_list.get_count()
-    for index in range(count):
-        sensor_type = sensor_list.get_sensor_by_index(index).get_type()
-        if sensor_type == OBSensorType.LIDAR_SENSOR:
-            return True
-    return False
-
-def yuyv_to_bgr(frame: np.ndarray, width: int, height: int) -> np.ndarray:
-    yuyv = frame.reshape((height, width, 2))
-    bgr_image = cv2.cvtColor(yuyv, cv2.COLOR_YUV2BGR_YUY2)
-    return bgr_image
-
-
-def uyvy_to_bgr(frame: np.ndarray, width: int, height: int) -> np.ndarray:
-    uyvy = frame.reshape((height, width, 2))
-    bgr_image = cv2.cvtColor(uyvy, cv2.COLOR_YUV2BGR_UYVY)
-    return bgr_image
+from pyorbbecsdk import VideoFrame, OBFormat
 
 
 def i420_to_bgr(frame: np.ndarray, width: int, height: int) -> np.ndarray:
@@ -72,40 +44,7 @@ def nv12_to_bgr(frame: np.ndarray, width: int, height: int) -> np.ndarray:
     return bgr_image
 
 
-def determine_convert_format(frame: VideoFrame):
-    if frame.get_format() == OBFormat.I420:
-        return OBConvertFormat.I420_TO_RGB888
-    elif frame.get_format() == OBFormat.MJPG:
-        return OBConvertFormat.MJPG_TO_RGB888
-    elif frame.get_format() == OBFormat.YUYV:
-        return OBConvertFormat.YUYV_TO_RGB888
-    elif frame.get_format() == OBFormat.NV21:
-        return OBConvertFormat.NV21_TO_RGB888
-    elif frame.get_format() == OBFormat.NV12:
-        return OBConvertFormat.NV12_TO_RGB888
-    elif frame.get_format() == OBFormat.UYVY:
-        return OBConvertFormat.UYVY_TO_RGB888
-    else:
-        return None
-
-
-def frame_to_rgb_frame(frame: VideoFrame) -> Union[Optional[VideoFrame], Any]:
-    if frame.get_format() == OBFormat.RGB:
-        return frame
-    convert_format = determine_convert_format(frame)
-    if convert_format is None:
-        print("Unsupported format")
-        return None
-    print("covert format: {}".format(convert_format))
-    convert_filter = FormatConvertFilter()
-    convert_filter.set_format_convert_format(convert_format)
-    rgb_frame = convert_filter.process(frame)
-    if rgb_frame is None:
-        print("Convert {} to RGB failed".format(frame.get_format()))
-    return rgb_frame
-
-
-def frame_to_bgr_image(frame: VideoFrame) -> Union[Optional[np.array], Any]:
+def frame_to_bgr_image(frame: VideoFrame) -> np.ndarray | None:
     width = frame.get_width()
     height = frame.get_height()
     color_format = frame.get_format()
@@ -116,7 +55,6 @@ def frame_to_bgr_image(frame: VideoFrame) -> Union[Optional[np.array], Any]:
         image = cv2.cvtColor(image, cv2.COLOR_RGB2BGR)
     elif color_format == OBFormat.BGR:
         image = np.resize(data, (height, width, 3))
-        image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
     elif color_format == OBFormat.YUYV:
         image = np.resize(data, (height, width, 2))
         image = cv2.cvtColor(image, cv2.COLOR_YUV2BGR_YUYV)
