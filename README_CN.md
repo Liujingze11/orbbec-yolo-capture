@@ -35,16 +35,16 @@ pip install pyorbbecsdk ultralytics opencv-python numpy
 
 ```bash
 # 默认：time 模式，每 2 秒采集一次
-python run.py
+python main.py
 
 # time 模式，每 3 秒采集一次
-python run.py -m time -i 3
+python main.py -m time -i 3
 
 # fps 模式，每秒采集 5 帧
-python run.py -m fps -f 5
+python main.py -m fps -f 5
 
 # manual 模式，手动按 S 键采集
-python run.py -m manual
+python main.py -m manual
 ```
 
 ### 命令行参数
@@ -52,7 +52,7 @@ python run.py -m manual
 | 参数 | 简写 | 可选值 | 默认值 | 说明 |
 |------|------|--------|--------|------|
 | `--mode` | `-m` | `time`, `fps`, `manual` | `time` | 采集模式 |
-| `--interval` | `-i` | 1–60 | 2 | time 模式的时间间隔（秒） |
+| `--interval` | `-i` | 0.1–60 | 2.0 | time 模式的时间间隔（秒） |
 | `--fps` | `-f` | 1–30 | 5 | fps 模式的目标采集频率（Hz） |
 
 ### 键盘控制

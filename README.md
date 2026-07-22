@@ -35,16 +35,16 @@ pip install pyorbbecsdk ultralytics opencv-python numpy
 
 ```bash
 # Default: time mode, 2s interval
-python run.py
+python main.py
 
 # Time mode with custom interval (every 3 seconds)
-python run.py -m time -i 3
+python main.py -m time -i 3
 
 # FPS mode (capture at 5 Hz)
-python run.py -m fps -f 5
+python main.py -m fps -f 5
 
 # Manual shutter mode
-python run.py -m manual
+python main.py -m manual
 ```
 
 ### CLI Arguments
@@ -52,7 +52,7 @@ python run.py -m manual
 | Argument | Short | Values | Default | Description |
 |----------|-------|--------|---------|-------------|
 | `--mode` | `-m` | `time`, `fps`, `manual` | `time` | Capture mode |
-| `--interval` | `-i` | 1–60 | 2 | Interval in seconds (time mode) |
+| `--interval` | `-i` | 0.1–60 | 2.0 | Interval in seconds (time mode) |
 | `--fps` | `-f` | 1–30 | 5 | Target frequency in Hz (fps mode) |
 
 ### Keyboard Controls
