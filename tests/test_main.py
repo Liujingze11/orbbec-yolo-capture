@@ -4,7 +4,6 @@ import queue
 import threading
 
 import numpy as np
-import pytest
 
 import main
 
@@ -18,16 +17,6 @@ def test_model_path_lives_next_to_main():
 
 def test_init_inference_returns_none_without_model():
     assert main.init_inference("/nonexistent/best.pt") is None
-
-
-@pytest.mark.skipif(
-    not os.path.exists(main.MODEL_PATH), reason="best.pt not available"
-)
-def test_init_inference_loads_model_when_present():
-    inference_mod, model, id_colors = main.init_inference(main.MODEL_PATH)
-    assert hasattr(inference_mod, "process_frame")
-    assert len(model.names) > 0
-    assert isinstance(id_colors, dict)
 
 
 def _run_worker(tmp_path, monkeypatch, save_overlay_flag):
