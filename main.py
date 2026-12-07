@@ -3,6 +3,7 @@
 
 保存操作在后台线程执行，避免 cv2.imwrite 阻塞主循环导致 GUI 卡顿。
 """
+import os
 import time
 import argparse
 import threading
@@ -12,15 +13,28 @@ import numpy as np
 
 import camera
 import display
-import inference
 import save
 import utils
+
+# 模型路径以脚本目录解析，任意工作目录启动均可找到
+MODEL_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "best.pt")
+
+# =========================
+# YOLO 懒加载
+# =========================
+def init_inference(model_path):
+    """best.pt 存在则懒加载 YOLO，返回 (inference, model, id_colors)；否则返回 None。"""
+    if not os.path.exists(model_path):
+        return None
+    import inference
+    return inference, inference.create_model(model_path), inference.generate_id_colors()
+
 
 # =========================
 # 后台保存线程
 # =========================
-def _save_worker(save_queue, stop_event):
-    """后台线程：从队列中取帧，写入磁盘。"""
+def _save_worker(save_queue, stop_event, save_overlay):
+    """后台线程：从队列中取帧，写入磁盘；save_overlay=False 时不写标注图。"""
     while not stop_event.is_set():
         try:
             item = save_queue.get(timeout=0.5)
@@ -31,7 +45,8 @@ def _save_worker(save_queue, stop_event):
         rgb, depth, overlay_img, ts = item
         try:
             save.save_rgbd(rgb, depth, timestamp=ts)
-            save.save_overlay(overlay_img, ts)
+            if save_overlay:
+                save.save_overlay(overlay_img, ts)
         except Exception as e:
             print(f"[SAVE ERROR] {e}")
         finally:
@@ -39,16 +54,20 @@ def _save_worker(save_queue, stop_event):
 
 
 def main():
+    # ---- YOLO 模型（best.pt 存在才启用）----
+    yolo = init_inference(MODEL_PATH)
+    if yolo is not None:
+        inference, model, id_colors = yolo
+        print(f"[YOLO] ON ({MODEL_PATH})")
+    else:
+        print("[YOLO] OFF — capture only (best.pt not found)")
+
     # ---- 相机启动 ----
     pipeline, _, camera_fps = camera.setup_camera()
     if pipeline is None:
         return
 
     print(f"[INFO] Camera FPS cap: {camera_fps}")
-
-    # ---- YOLO 模型 ----
-    model = inference.create_model("best.pt")
-    id_colors = inference.generate_id_colors()
 
     # ---- CLI 参数 ----
     parser = argparse.ArgumentParser(
@@ -85,7 +104,8 @@ def main():
     save_queue = queue.Queue(maxsize=30)
     stop_event = threading.Event()
     worker = threading.Thread(
-        target=_save_worker, args=(save_queue, stop_event), daemon=True
+        target=_save_worker, args=(save_queue, stop_event, yolo is not None),
+        daemon=True
     )
     worker.start()
 
@@ -130,12 +150,14 @@ def main():
         if color_image is None:
             continue
 
-        # ---- YOLO 推理 + 可视化 ----
-        infer_start = time.time()
-        overlay = inference.process_frame(
-            model, color_image, depth, id_colors
-        )
-        t_infer = time.time() - infer_start
+        # ---- YOLO 推理 + 可视化（无模型则直接用原图）----
+        if yolo is not None:
+            infer_start = time.time()
+            overlay = inference.process_frame(model, color_image, depth, id_colors)
+            t_infer = time.time() - infer_start
+        else:
+            overlay = color_image.copy()
+            t_infer = 0.0
 
         # ---- UI 叠加 ----
         now = time.time()
